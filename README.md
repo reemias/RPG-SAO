@@ -1,73 +1,63 @@
-# React + TypeScript + Vite
+# RPG-SAO
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Projeto de um RPG online com interface web feita em React e TypeScript. O app usa Vite para desenvolvimento e build, React Router para navegação e `vite-plugin-pwa` para gerar os recursos de Progressive Web App (PWA).
 
-Currently, two official plugins are available:
+## Funcionalidades atuais
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- Tela de login com validação visual dos campos e opção de mostrar/ocultar senha. A autenticação ainda é simulada; não há conexão com um backend.
+- Rotas para login (`/`), cadastro (`/cadastro`) e início (`/inicio`). As telas de cadastro e início ainda são estruturas iniciais.
+- Manifesto PWA configurado para preferir orientação horizontal (`landscape`).
+- Aviso em celulares em modo retrato pedindo para girar o aparelho. O aviso desaparece quando a tela fica horizontal.
 
-## React Compiler
+## Tecnologias
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- React 19 e TypeScript
+- Vite
+- React Router
+- Lucide React
+- vite-plugin-pwa e Workbox
 
-## Expanding the ESLint configuration
+## Requisitos
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+- Node.js e npm
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## Instalação e execução
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+Na raiz do projeto, instale as dependências:
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm install
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+Inicie o servidor de desenvolvimento:
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+```bash
+npm run dev
+```
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## Comandos
+
+| Comando | Descrição |
+| --- | --- |
+| `npm run dev` | Inicia o servidor de desenvolvimento Vite. |
+| `npm run build` | Executa a verificação TypeScript e gera a versão de produção em `dist/`, incluindo os recursos do PWA. |
+| `npm run preview` | Serve localmente a versão de produção gerada. |
+| `npm run lint` | Executa o ESLint. |
+
+## Testar o PWA
+
+Gere a versão de produção com `npm run build` e abra-a com `npm run preview`. O manifesto e o service worker são gerados no build. Em geral, a orientação horizontal funciona melhor quando o PWA está instalado em navegadores compatíveis; alguns sistemas, como iOS, podem ignorar o bloqueio de orientação. Nesses casos, o aviso de rotação continua orientando o jogador.
+
+## Estrutura principal
+
+```text
+src/
+  components/       Componentes compartilhados, como o aviso de orientação
+  pages/
+    cadastro/       Tela inicial de cadastro
+    inicio/         Tela inicial do jogo
+    login/          Tela de login
+  App.tsx           Aplicação e componentes globais
+  Router.tsx        Rotas
+vite.config.ts      Configuração Vite e PWA
 ```

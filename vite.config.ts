@@ -18,6 +18,7 @@ export default defineConfig({
       short_name: 'rpg',
       description: 'jogo de rpg online',
       theme_color: '#ffffff',
+      orientation: 'landscape',
     },
 
     workbox: {
