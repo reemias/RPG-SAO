@@ -13,7 +13,8 @@
     "lucide-react": "^1.94.0",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
-    "react-router-dom": "^7.18.8"
+    "react-router-dom": "^7.18.8",
+    "star-audio": "^0.1.2"
   },
   "devDependencies": {
     "@eslint/js": "^9.37.0",

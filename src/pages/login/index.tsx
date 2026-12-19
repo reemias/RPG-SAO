@@ -9,13 +9,16 @@ import {
   Swords,
   Settings,
   Volume2,
+  VolumeX,
   UserPlus,
 } from "lucide-react";
 import style from "./login.module.css";
 import img1 from "../../img/Design sem nome.gif";
 import { Link } from "react-router-dom";
+import { useGameAudio } from "../../components/useGameAudio.ts";
 
 function Login() {
+  const { isPlaying, error: audioError, toggleMusic } = useGameAudio();
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
@@ -70,10 +73,29 @@ function Login() {
         </nav>
 
         <div className={style.topActions}>
-          <button className={style.iconBtn} aria-label="Volume">
-            <Volume2 size={18} />
+          <button
+            className={style.iconBtn}
+            type="button"
+            aria-label={isPlaying ? "Pausar música de fundo" : "Tocar música de fundo"}
+            aria-pressed={isPlaying}
+            onClick={toggleMusic}
+          >
+            {isPlaying ? (
+              <Volume2 size={18} />
+            ) : (
+              <VolumeX size={18} />
+            )}
           </button>
-          <button className={style.iconBtn} aria-label="Configurações">
+          {audioError && (
+            <span className={style.audioError} role="alert">
+              {audioError}
+            </span>
+          )}
+          <button
+            className={style.iconBtn}
+            type="button"
+            aria-label="Configurações"
+          >
             <Settings size={18} />
           </button>
           <div className={style.userBadge}>
@@ -178,11 +200,12 @@ function Login() {
             <span>ou</span>
           </div>
 
-          <Link to="/cadastro" className={style.registerLink}>
-            <button type="button" className={style.registerButton}>
-              <UserPlus size={18} />
-              CRIAR CONTA
-            </button>
+          <Link
+            to="/cadastro"
+            className={style.registerButton}
+          >
+            <UserPlus size={18} />
+            CRIAR CONTA
           </Link>
         </div>
       </main>

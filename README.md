@@ -6,6 +6,8 @@ Projeto de um RPG online com interface web feita em React e TypeScript. O app us
 
 - Tela de login com validação visual dos campos e opção de mostrar/ocultar senha. A autenticação ainda é simulada; não há conexão com um backend.
 - Rotas para login (`/`), cadastro (`/cadastro`) e início (`/inicio`). As telas de cadastro e início ainda são estruturas iniciais.
+- Player global com a trilha `src/musicas/17406877-battle-of-the-dragons-8037.mp3`, em loop e controlada pelo botão de música no topo. O player fica acima das rotas, então continua tocando ao navegar entre páginas.
+- A música começa quando o usuário toca no botão de reprodução, conforme as regras de autoplay dos navegadores. Os efeitos sonoros dos botões ainda não foram implementados.
 - Manifesto PWA configurado para preferir orientação horizontal (`landscape`).
 - Aviso em celulares em modo retrato pedindo para girar o aparelho. O aviso desaparece quando a tela fica horizontal.
 
@@ -52,7 +54,8 @@ Gere a versão de produção com `npm run build` e abra-a com `npm run preview`.
 
 ```text
 src/
-  components/       Componentes compartilhados, como o aviso de orientação
+  components/       Componentes compartilhados, como áudio e aviso de orientação
+  musicas/          Trilha de fundo do jogo
   pages/
     cadastro/       Tela inicial de cadastro
     inicio/         Tela inicial do jogo
