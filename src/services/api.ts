@@ -113,7 +113,9 @@ async function requestJson(path: string, init?: RequestInit): Promise<unknown> {
       credentials: "include",
     });
   } catch {
-    throw new Error("Erro de conexão com o servidor. Tente novamente.");
+    throw new Error(
+      "Falha de rede ou CORS. Verifique VITE_API_URL e se a origem do frontend está autorizada no backend.",
+    );
   }
 
   let data: unknown;
