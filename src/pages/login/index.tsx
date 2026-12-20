@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import {
   User,
   Lock,
@@ -8,17 +8,19 @@ import {
   Shield,
   Swords,
   Settings,
-  Volume2,
-  VolumeX,
   UserPlus,
 } from "lucide-react";
 import style from "./login.module.css";
 import img1 from "../../img/Design sem nome.gif";
 import { Link } from "react-router-dom";
 import { useGameAudio } from "../../components/useGameAudio.ts";
+import AudioControls from "../../components/AudioControls.tsx";
 
 function Login() {
-  const { isPlaying, error: audioError, toggleMusic } = useGameAudio();
+  const {
+    playButton,
+    setMusicTrack,
+  } = useGameAudio();
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
@@ -26,8 +28,13 @@ function Login() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
+  useEffect(() => {
+    setMusicTrack("login");
+  }, [setMusicTrack]);
+
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    playButton();
     setError("");
 
     if (!username.trim() || !password.trim()) {
@@ -61,40 +68,24 @@ function Login() {
         </div>
 
         <nav className={style.nav}>
-          <a href="#" className={style.navItem}>
+          <a href="#" className={style.navItem} onClick={playButton}>
             GAME
           </a>
-          <a href="#" className={style.navItem}>
+          <a href="#" className={style.navItem} onClick={playButton}>
             SHOP
           </a>
-          <a href="#" className={style.navItem}>
+          <a href="#" className={style.navItem} onClick={playButton}>
             FORUMS
           </a>
         </nav>
 
         <div className={style.topActions}>
-          <button
-            className={style.iconBtn}
-            type="button"
-            aria-label={isPlaying ? "Pausar música de fundo" : "Tocar música de fundo"}
-            aria-pressed={isPlaying}
-            onClick={toggleMusic}
-          >
-            {isPlaying ? (
-              <Volume2 size={18} />
-            ) : (
-              <VolumeX size={18} />
-            )}
-          </button>
-          {audioError && (
-            <span className={style.audioError} role="alert">
-              {audioError}
-            </span>
-          )}
+          <AudioControls />
           <button
             className={style.iconBtn}
             type="button"
             aria-label="Configurações"
+            onClick={playButton}
           >
             <Settings size={18} />
           </button>
@@ -153,7 +144,10 @@ function Login() {
                 <button
                   type="button"
                   className={style.togglePassword}
-                  onClick={() => setShowPassword((v) => !v)}
+                  onClick={() => {
+                    playButton();
+                    setShowPassword((v) => !v);
+                  }}
                   aria-label={showPassword ? "Ocultar senha" : "Mostrar senha"}
                 >
                   {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
@@ -166,7 +160,10 @@ function Login() {
                 <input
                   type="checkbox"
                   checked={remember}
-                  onChange={(e) => setRemember(e.target.checked)}
+                  onChange={(e) => {
+                    playButton();
+                    setRemember(e.target.checked);
+                  }}
                 />
                 <span>Lembrar de mim</span>
               </label>
@@ -203,6 +200,7 @@ function Login() {
           <Link
             to="/cadastro"
             className={style.registerButton}
+            onClick={playButton}
           >
             <UserPlus size={18} />
             CRIAR CONTA

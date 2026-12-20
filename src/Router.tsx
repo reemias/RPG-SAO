@@ -8,6 +8,7 @@ function Routers() {
     <BrowserRouter>
       <Routes>
         <Route path="/" element={<Login />} />
+        <Route path="/login" element={<Login />} />
         <Route path="/cadastro" element={<Cadastro />} />
         <Route path="/inicio" element={<Inicio />} />
       </Routes>

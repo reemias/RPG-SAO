@@ -1,0 +1,64 @@
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  flex: 0 0 auto;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.06);
+  color: #cbd5e1;
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+
+.toggle:hover {
+  background: rgba(201, 162, 39, 0.2);
+  color: #fff;
+}
+
+.volumeControl {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #cbd5e1;
+  font-size: 0.7rem;
+}
+
+.slider {
+  width: 76px;
+  accent-color: #c9a227;
+  cursor: pointer;
+}
+
+.value {
+  min-width: 2.2rem;
+  color: #9ca3af;
+  font-variant-numeric: tabular-nums;
+}
+
+.error {
+  max-width: 180px;
+  color: #fca5a5;
+  font-size: 0.7rem;
+  line-height: 1.3;
+}
+
+@media (max-width: 420px) {
+  .label {
+    display: none;
+  }
+
+  .slider {
+    width: 64px;
+  }
+}

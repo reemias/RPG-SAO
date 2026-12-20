@@ -1,9 +1,15 @@
 import { createContext, useContext } from "react";
 
+export type MusicTrack = "login" | "cadastro";
+
 export type GameAudio = {
-  isPlaying: boolean;
   error: string | null;
-  toggleMusic: () => void;
+  isMuted: boolean;
+  volume: number;
+  toggleSound: () => void;
+  setVolume: (volume: number) => void;
+  playButton: () => void;
+  setMusicTrack: (track: MusicTrack) => void;
 };
 
 export const GameAudioContext = createContext<GameAudio | null>(null);
