@@ -12,15 +12,14 @@ import {
 } from "lucide-react";
 import style from "./login.module.css";
 import img1 from "../../img/Design sem nome.gif";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { useGameAudio } from "../../components/useGameAudio.ts";
 import AudioControls from "../../components/AudioControls.tsx";
+import { loginUser } from "../../services/api.ts";
 
 function Login() {
-  const {
-    playButton,
-    setMusicTrack,
-  } = useGameAudio();
+  const { playButton, setMusicTrack } = useGameAudio();
+  const navigate = useNavigate();
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
@@ -37,17 +36,30 @@ function Login() {
     playButton();
     setError("");
 
-    if (!username.trim() || !password.trim()) {
+    if (!username.trim() || !password) {
       setError("Preencha todos os campos para entrar no reino.");
       return;
     }
 
     setLoading(true);
 
-    setTimeout(() => {
+    try {
+      const authenticated = await loginUser(username.trim(), password);
+      if (!authenticated) {
+        setError("Usuário ou senha incorretos.");
+        return;
+      }
+
+      navigate("/inicio", { replace: true });
+    } catch (err) {
+      setError(
+        err instanceof Error
+          ? err.message
+          : "Não foi possível entrar. Tente novamente.",
+      );
+    } finally {
       setLoading(false);
-      console.log("Login:", { username, password, remember });
-    }, 1500);
+    }
   };
 
   return (
@@ -109,7 +121,7 @@ function Login() {
             <div className={style.inputGroup}>
               <label htmlFor="username" className={style.label}>
                 <User size={14} />
-                Usuário
+                Usuário ou e-mail
               </label>
               <div className={style.inputWrapper}>
                 <User size={18} className={style.inputIcon} />
@@ -117,7 +129,7 @@ function Login() {
                   id="username"
                   type="text"
                   className={style.input}
-                  placeholder="Seu nome de aventureiro"
+                  placeholder="Seu nick ou e-mail"
                   value={username}
                   onChange={(e) => setUsername(e.target.value)}
                   autoComplete="username"

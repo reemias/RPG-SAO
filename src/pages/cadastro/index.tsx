@@ -1,5 +1,5 @@
 import { useEffect, useState, type FormEvent } from "react";
-import { useNavigate, Link } from "react-router-dom";
+import { Link } from "react-router-dom";
 import {
   User,
   Mail,
@@ -12,39 +12,38 @@ import {
   Shield,
   Swords,
   ArrowLeft,
-  CheckCircle2,
 } from "lucide-react";
 import style from "./cadastro.module.css";
 import { useGameAudio } from "../../components/useGameAudio.ts";
 import AudioControls from "../../components/AudioControls.tsx";
-
-const API_URL = "https://rpgbackend.vercel.app";
+import VerificarCodigo from "../../components/verificar";
+import {
+  type RegistrationForm,
+} from "../../contexts/registrationContext";
+import { useRegistration } from "../../contexts/useRegistration";
+import { registerUser } from "../../services/api.ts";
 
 function Cadastro() {
-  const navigate = useNavigate();
   const { playButton, setMusicTrack } = useGameAudio();
+  const {
+    form,
+    verificationPending,
+    updateForm,
+    setVerificationPending,
+    clearRegistration,
+  } = useRegistration();
 
   useEffect(() => {
     setMusicTrack("cadastro");
   }, [setMusicTrack]);
 
-  const [form, setForm] = useState({
-    nome: "",
-    email: "",
-    nick: "",
-    telefone: "",
-    senha: "",
-    confirmarSenha: "",
-  });
-
   const [showSenha, setShowSenha] = useState(false);
   const [showConfirmar, setShowConfirmar] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
-  const [success, setSuccess] = useState(false);
 
-  const handleChange = (field: keyof typeof form, value: string) => {
-    setForm((prev) => ({ ...prev, [field]: value }));
+  const handleChange = (field: keyof RegistrationForm, value: string) => {
+    updateForm(field, value);
   };
 
   const validate = (): string | null => {
@@ -78,31 +77,14 @@ function Cadastro() {
     setLoading(true);
 
     try {
-      const response = await fetch(`${API_URL}/cadastro`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          nome: form.nome.trim(),
-          email: form.email.trim().toLowerCase(),
-          nick: form.nick.trim(),
-          telefone: form.telefone.trim(),
-          senha: form.senha,
-        }),
+      await registerUser({
+        nome: form.nome.trim(),
+        email: form.email.trim().toLowerCase(),
+        nick: form.nick.trim(),
+        telefone: form.telefone.trim(),
+        senha: form.senha,
       });
-
-      if (!response.ok) {
-        let message = "Não foi possível criar sua conta.";
-        try {
-          const data = await response.json();
-          message = data.message || data.error || message;
-        } catch {
-          // resposta sem JSON
-        }
-        throw new Error(message);
-      }
-
-      setSuccess(true);
-      setTimeout(() => navigate("/login"), 1500);
+      setVerificationPending(true);
     } catch (err) {
       setError(
         err instanceof Error
@@ -113,25 +95,6 @@ function Cadastro() {
       setLoading(false);
     }
   };
-
-  if (success) {
-    return (
-      <div className={style.ContainerCadastro}>
-        <div className={style.background}>
-          <div className={style.bgImage}></div>
-          <div className={style.bgOverlay}></div>
-        </div>
-
-        <div className={style.successCard}>
-          <CheckCircle2 size={64} className={style.successIcon} />
-          <h1 className={style.successTitle}>CONTA CRIADA!</h1>
-          <p className={style.successText}>
-            Sua lenda começou. Redirecionando para o login...
-          </p>
-        </div>
-      </div>
-    );
-  }
 
   return (
     <div className={style.ContainerCadastro}>
@@ -153,7 +116,10 @@ function Cadastro() {
           <Link
             to="/login"
             className={style.backLink}
-            onClick={playButton}
+            onClick={() => {
+              playButton();
+              clearRegistration();
+            }}
           >
             <ArrowLeft size={16} />
             Voltar ao login
@@ -164,6 +130,10 @@ function Cadastro() {
       {/* Card de cadastro */}
       <main className={style.mainContent}>
         <div className={style.cadastroCard}>
+          {verificationPending ? (
+            <VerificarCodigo />
+          ) : (
+            <>
           <div className={style.cardHeader}>
             <div className={style.emblem}>
               <UserPlus size={26} />
@@ -348,7 +318,10 @@ function Cadastro() {
                 <Link
                   to="/login"
                   className={style.linkStrong}
-                  onClick={playButton}
+                  onClick={() => {
+                    playButton();
+                    clearRegistration();
+                  }}
                 >
                   Entrar no reino
                 </Link>
@@ -360,6 +333,8 @@ function Cadastro() {
               </div>
             </div>
           </form>
+            </>
+          )}
         </div>
       </main>
     </div>

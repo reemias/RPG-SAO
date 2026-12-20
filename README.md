@@ -1,16 +1,20 @@
 # RPG-SAO
 
-Projeto de um RPG online com interface web feita em React e TypeScript. O app usa Vite para desenvolvimento e build, React Router para navegação e `vite-plugin-pwa` para gerar os recursos de Progressive Web App (PWA).
+Frontend do RPG online, construído com React, TypeScript e Vite. O projeto usa
+React Router para navegação e `vite-plugin-pwa`/Workbox para os recursos de PWA.
 
-## Funcionalidades atuais
+## Funcionalidades
 
-- Tela de login com validação visual dos campos e opção de mostrar/ocultar senha. A autenticação ainda é simulada; não há conexão com um backend.
-- Rotas para login (`/`), cadastro (`/cadastro`) e início (`/inicio`). As telas de cadastro e início ainda são estruturas iniciais.
-- Player global com trilha própria por tela: `src/musicas/17406877-battle-of-the-dragons-8037.mp3` no login e `src/musicas/kaazoom-the-happy-whistler-30-sec-edit-532434.mp3` no cadastro. As faixas ficam em loop e são controladas pelo botão de música no topo. O player fica acima das rotas, então continua montado ao navegar entre páginas.
-- Controles de áudio no cabeçalho das telas de login e cadastro para ativar/silenciar o som e ajustar o volume.
-- A música começa quando o usuário toca no botão de reprodução, conforme as regras de autoplay dos navegadores. Os efeitos sonoros dos botões ainda não foram implementados.
-- Manifesto PWA configurado para preferir orientação horizontal (`landscape`).
-- Aviso em celulares em modo retrato pedindo para girar o aparelho. O aviso desaparece quando a tela fica horizontal.
+- Cadastro conectado ao backend, com confirmação de e-mail antes de criar a
+  conta.
+- Login conectado ao backend, validando nick ou e-mail e senha.
+- Contexto React para compartilhar os dados durante o fluxo de cadastro.
+- Cliente HTTP centralizado em `src/services/api.ts`.
+- Player global, controles de áudio e aviso de orientação para celulares.
+- Rotas para login (`/` e `/login`), cadastro (`/cadastro`) e início (`/inicio`).
+
+O login valida as credenciais e navega para `/inicio`, mas ainda não cria uma
+sessão ou token. As rotas do frontend também não são protegidas por autenticação.
 
 ## Tecnologias
 
@@ -23,20 +27,38 @@ Projeto de um RPG online com interface web feita em React e TypeScript. O app us
 ## Requisitos
 
 - Node.js e npm
+- Backend em execução ou acessível pela URL configurada
 
 ## Instalação e execução
 
-Na raiz do projeto, instale as dependências:
+Na raiz deste projeto:
 
 ```bash
 npm install
-```
-
-Inicie o servidor de desenvolvimento:
-
-```bash
 npm run dev
 ```
+
+O frontend usa `https://rpgbackend.vercel.app` por padrão. Para usar outra
+instância, defina `VITE_API_URL` antes de iniciar o Vite ou gerar o build. Por
+exemplo, em PowerShell:
+
+```powershell
+$env:VITE_API_URL = "http://localhost:3000"
+npm run dev
+```
+
+## Integração com a API
+
+O cliente HTTP usa `POST` com JSON e trata erros retornados pelo backend.
+
+| Endpoint | Uso |
+| --- | --- |
+| `POST /api/cadastro` | Envia os dados do usuário e inicia o envio do código de verificação. |
+| `POST /api/verificarCódigo` | Confirma o e-mail; em caso de sucesso, a conta é criada e o app navega para o login. |
+| `POST /api/login` | Valida nick ou e-mail e senha; em caso de sucesso, o app navega para `/inicio`. |
+
+O prefixo `/api` é incluído pelo frontend. Consulte o README do backend para
+os corpos das requisições e configuração dos serviços.
 
 ## Comandos
 
@@ -49,18 +71,22 @@ npm run dev
 
 ## Testar o PWA
 
-Gere a versão de produção com `npm run build` e abra-a com `npm run preview`. O manifesto e o service worker são gerados no build. Em geral, a orientação horizontal funciona melhor quando o PWA está instalado em navegadores compatíveis; alguns sistemas, como iOS, podem ignorar o bloqueio de orientação. Nesses casos, o aviso de rotação continua orientando o jogador.
+Gere a versão de produção com `npm run build` e abra-a com `npm run preview`.
+O manifesto e o service worker são gerados no build. Alguns sistemas, como iOS,
+podem ignorar o bloqueio de orientação; nesses casos, o aviso de rotação continua
+orientando o jogador.
 
 ## Estrutura principal
 
 ```text
 src/
-  components/       Componentes compartilhados, como áudio e aviso de orientação
-  musicas/          Trilha de fundo do jogo
+  components/       Componentes compartilhados, como áudio e verificação
+  contexts/         Estado compartilhado do cadastro
   pages/
-    cadastro/       Tela inicial de cadastro
+    cadastro/       Cadastro com confirmação de e-mail
     inicio/         Tela inicial do jogo
-    login/          Tela de login
+    login/          Login
+  services/         Cliente HTTP da API
   App.tsx           Aplicação e componentes globais
   Router.tsx        Rotas
 vite.config.ts      Configuração Vite e PWA

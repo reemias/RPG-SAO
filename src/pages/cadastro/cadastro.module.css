@@ -14,7 +14,7 @@
   overflow: hidden;
   font-family: "Cinzel", "Segoe UI", serif;
   color: #e5e7eb;
-  background: #05070d;
+  background: white;
 }
 
 /* ===== Fundo ===== */
@@ -27,14 +27,14 @@
 .bgImage {
   position: absolute;
   inset: 0;
-  background:
-    radial-gradient(
-      circle at 50% 35%,
-      rgba(60, 120, 180, 0.35),
-      transparent 60%
-    ),
-    linear-gradient(180deg, #0b1622 0%, #0a1018 55%, #05070d 100%);
+  z-index: -1;
+  background-image: url("../../img/fundoCadastro.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
   filter: saturate(0.85);
+  pointer-events: none;
+  will-change: filter;
 }
 
 .bgOverlay {
@@ -132,7 +132,7 @@
   max-width: 780px;
   max-height: 100%;
   padding: 22px 28px 16px;
-  background: rgba(8, 14, 22, 0.9);
+  background: rgba(9, 32, 43, 0.459);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   border: 1px solid rgba(255, 255, 255, 0.1);
