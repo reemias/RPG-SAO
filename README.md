@@ -7,20 +7,29 @@ React Router para navegação e `vite-plugin-pwa`/Workbox para os recursos de PW
 
 - Cadastro conectado ao backend, com confirmação de e-mail antes de criar a
   conta.
-- Login conectado ao backend, validando nick ou e-mail e senha.
+- Login conectado ao backend com sessão `HttpOnly` e opção de lembrar sessão.
+- Fluxo pós-login com sorteio de raça e classe, persistido no perfil do usuário.
+- Tela de bênção e vila renderizadas em 3D procedural com Three.js.
+- Prévia do personagem mostra o retrato local correspondente à raça/classe e
+  um modelo 3D com silhueta, vestimentas e equipamento baseados nessa escolha.
+- Sala online com WebSocket autenticado, liberada somente após raça e classe
+  estarem salvas.
+- Botão para sair da sala, revogar a sessão e voltar ao login.
 - Contexto React para compartilhar os dados durante o fluxo de cadastro.
 - Cliente HTTP centralizado em `src/services/api.ts`.
 - Player global, controles de áudio e aviso de orientação para celulares.
-- Rotas para login (`/` e `/login`), cadastro (`/cadastro`) e início (`/inicio`).
+- Rotas para login (`/` e `/login`), cadastro (`/cadastro`), personagem
+  (`/personagem`), vila (`/vila`) e sala social (`/inicio`).
 
-O login valida as credenciais e navega para `/inicio`, mas ainda não cria uma
-sessão ou token. As rotas do frontend também não são protegidas por autenticação.
+O acesso à sala exige um cookie de sessão `HttpOnly` válido e perfil com raça e
+classe persistidas. Sem uma escolha completa, o fluxo retorna à tela de bênção.
 
 ## Tecnologias
 
 - React 19 e TypeScript
 - Vite
 - React Router
+- Three.js para as cenas 3D iniciais
 - Lucide React
 - vite-plugin-pwa e Workbox
 
@@ -38,9 +47,9 @@ npm install
 npm run dev
 ```
 
-O frontend usa `https://rpgbackend.vercel.app` por padrão. Para usar outra
-instância, defina `VITE_API_URL` antes de iniciar o Vite ou gerar o build. Por
-exemplo, em PowerShell:
+O frontend usa `http://localhost:3000` por padrão. Para apontar para o backend
+publicado, defina `VITE_API_URL` antes de iniciar o Vite ou gerar o build. O
+mesmo endereço é usado para HTTP e WebSocket. Exemplo local em PowerShell:
 
 ```powershell
 $env:VITE_API_URL = "http://localhost:3000"
@@ -49,16 +58,45 @@ npm run dev
 
 ## Integração com a API
 
-O cliente HTTP usa `POST` com JSON e trata erros retornados pelo backend.
+O cliente HTTP centralizado em `src/services/api.ts` usa `fetch`, inclui o
+cookie da sessão e trata erros retornados pelo backend.
 
 | Endpoint | Uso |
 | --- | --- |
 | `POST /api/cadastro` | Envia os dados do usuário e inicia o envio do código de verificação. |
-| `POST /api/verificarCódigo` | Confirma o e-mail; em caso de sucesso, a conta é criada e o app navega para o login. |
-| `POST /api/login` | Valida nick ou e-mail e senha; em caso de sucesso, o app navega para `/inicio`. |
+| `POST /api/verificar-codigo` | Confirma o e-mail; em caso de sucesso, a conta é criada e o app navega para o login. |
+| `POST /api/login` | Valida nick ou e-mail e senha; define o cookie de sessão e navega para `/personagem`. |
+| `POST /api/logout` | Revoga a sessão do cookie e desconecta da sala. |
+| `GET /api/character` | Recupera raça e classe já salvas no perfil autenticado. |
+| `POST /api/character/race` | Sorteia uma raça uma vez e grava no perfil. |
+| `POST /api/character/class` | Sorteia e grava uma classe depois da raça. |
 
-O prefixo `/api` é incluído pelo frontend. Consulte o README do backend para
-os corpos das requisições e configuração dos serviços.
+O prefixo `/api` é incluído pelo frontend. Após o login, o usuário encontra o
+gato divino em `/personagem`. O frontend apresenta os catálogos, mas não envia
+uma escolha: o backend sorteia primeiro a raça e depois a classe, gravando cada
+resultado no perfil. As chamadas são idempotentes, então uma falha de rede não
+permite rerrolar uma escolha já salva. O catálogo inicial de raças é slime,
+goblin, duende, humano, anão, demônio, anjo, orc, homem lagarto e espantalho;
+as classes são mago, ferreiro, guerreiro, arqueiro e curandeiro.
+
+Após ver a raça e a classe num personagem 3D centralizado, o botão **RENASCER**
+abre `/vila`, um primeiro cenário de exploração feito com geometrias
+procedurais Three.js. Esses modelos low-poly são provisórios e podem ser
+substituídos por modelos de arte. `/inicio` continua sendo a sala social
+WebSocket, acessível a partir da vila, e não o cenário do jogo. O frontend
+confere o perfil antes de conectar à sala; sem raça ou classe, retorna ao fluxo
+de bênção para completar a atribuição.
+
+Os retratos em `src/img/` são associados pelo nome da raça e da classe do
+arquivo. Quando existe uma combinação exata, ela aparece ao lado do modelo 3D;
+quando há somente arte daquela raça, essa imagem é usada como referência da
+raça. Combinações sem retrato usam o modelo procedural sem imagem de referência.
+
+A sala usa `ws://.../ws` em desenvolvimento e `wss://.../ws` em HTTPS. Consulte
+o README do backend para os detalhes do protocolo e configuração de origens. O
+cookie é `HttpOnly`, e o frontend não lê nem armazena a chave da sessão em Web
+Storage. Em produção, use HTTPS e prefira manter frontend e backend no mesmo
+domínio-base para compatibilidade com cookies.
 
 ## Comandos
 
@@ -80,12 +118,16 @@ orientando o jogador.
 
 ```text
 src/
-  components/       Componentes compartilhados, como áudio e verificação
+  components/       Componentes compartilhados, incluindo áudio,
+                    CharacterShowcase e ThreeScene
+  img/              Retratos e imagens de referência locais
   contexts/         Estado compartilhado do cadastro
   pages/
     cadastro/       Cadastro com confirmação de e-mail
-    inicio/         Tela inicial do jogo
+    inicio/         Sala social WebSocket
     login/          Login
+    personagem/     Bênção aleatória de raça e classe
+    vila/           Primeiro cenário 3D do jogo
   services/         Cliente HTTP da API
   App.tsx           Aplicação e componentes globais
   Router.tsx        Rotas

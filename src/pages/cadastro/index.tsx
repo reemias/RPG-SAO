@@ -50,14 +50,20 @@ function Cadastro() {
     const { nome, email, nick, telefone, senha, confirmarSenha } = form;
 
     if (!nome.trim()) return "Informe seu nome.";
+    if (nome.trim().length > 80) return "O nome deve ter até 80 caracteres.";
     if (!email.trim()) return "Informe seu e-mail.";
     if (!/^\S+@\S+\.\S+$/.test(email)) return "E-mail inválido.";
     if (!nick.trim()) return "Escolha um nick.";
     if (nick.trim().length < 3) return "O nick deve ter ao menos 3 caracteres.";
+    if (nick.trim().length > 24) return "O nick deve ter até 24 caracteres.";
     if (!telefone.trim()) return "Informe seu telefone.";
-    if (!/^[\d\s()+-]{8,}$/.test(telefone)) return "Telefone inválido.";
+    const phoneDigits = telefone.replace(/\D/g, "");
+    if (phoneDigits.length < 8 || phoneDigits.length > 15) {
+      return "Telefone inválido.";
+    }
     if (!senha) return "Informe uma senha.";
     if (senha.length < 6) return "A senha deve ter ao menos 6 caracteres.";
+    if (senha.length > 128) return "A senha deve ter até 128 caracteres.";
     if (senha !== confirmarSenha) return "As senhas não coincidem.";
 
     return null;
@@ -159,6 +165,7 @@ function Cadastro() {
                     type="text"
                     className={style.input}
                     placeholder="Seu nome completo"
+                    maxLength={80}
                     value={form.nome}
                     onChange={(e) => handleChange("nome", e.target.value)}
                     autoComplete="name"
@@ -178,6 +185,7 @@ function Cadastro() {
                     type="text"
                     className={style.input}
                     placeholder="Seu nome de aventureiro"
+                    maxLength={24}
                     value={form.nick}
                     onChange={(e) => handleChange("nick", e.target.value)}
                     autoComplete="nickname"
@@ -197,6 +205,7 @@ function Cadastro() {
                     type="tel"
                     className={style.input}
                     placeholder="(00) 00000-0000"
+                    maxLength={40}
                     value={form.telefone}
                     onChange={(e) => handleChange("telefone", e.target.value)}
                     autoComplete="tel"
@@ -219,6 +228,7 @@ function Cadastro() {
                     type="email"
                     className={style.input}
                     placeholder="voce@reino.com"
+                    maxLength={254}
                     value={form.email}
                     onChange={(e) => handleChange("email", e.target.value)}
                     autoComplete="email"
@@ -238,6 +248,7 @@ function Cadastro() {
                     type={showSenha ? "text" : "password"}
                     className={style.input}
                     placeholder="Mínimo 6 caracteres"
+                    maxLength={128}
                     value={form.senha}
                     onChange={(e) => handleChange("senha", e.target.value)}
                     autoComplete="new-password"
@@ -268,6 +279,7 @@ function Cadastro() {
                     type={showConfirmar ? "text" : "password"}
                     className={style.input}
                     placeholder="Repita sua senha"
+                    maxLength={128}
                     value={form.confirmarSenha}
                     onChange={(e) =>
                       handleChange("confirmarSenha", e.target.value)

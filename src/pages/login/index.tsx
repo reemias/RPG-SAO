@@ -44,13 +44,8 @@ function Login() {
     setLoading(true);
 
     try {
-      const authenticated = await loginUser(username.trim(), password);
-      if (!authenticated) {
-        setError("Usuário ou senha incorretos.");
-        return;
-      }
-
-      navigate("/inicio", { replace: true });
+      await loginUser(username.trim(), password, remember);
+      navigate("/personagem", { replace: true });
     } catch (err) {
       setError(
         err instanceof Error
@@ -130,6 +125,7 @@ function Login() {
                   type="text"
                   className={style.input}
                   placeholder="Seu nick ou e-mail"
+                  maxLength={254}
                   value={username}
                   onChange={(e) => setUsername(e.target.value)}
                   autoComplete="username"
@@ -149,6 +145,7 @@ function Login() {
                   type={showPassword ? "text" : "password"}
                   className={style.input}
                   placeholder="Sua senha secreta"
+                  maxLength={128}
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   autoComplete="current-password"

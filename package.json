@@ -14,7 +14,8 @@
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
     "react-router-dom": "^7.18.8",
-    "star-audio": "^0.1.2"
+    "star-audio": "^0.1.2",
+    "three": "^0.187.0"
   },
   "devDependencies": {
     "@eslint/js": "^9.37.0",

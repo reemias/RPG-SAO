@@ -1,0 +1,229 @@
+.ContainerInicio {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: #e5e7eb;
+  background:
+    radial-gradient(circle at 50% 35%, rgba(60, 120, 180, 0.25), transparent 58%),
+    linear-gradient(180deg, #0b1622 0%, #0a1018 55%, #05070d 100%);
+  font-family: "Cinzel", "Segoe UI", serif;
+}
+
+.topBar {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 14px 28px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(5, 10, 18, 0.75);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #c9a227;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.brand span {
+  color: #f3f4f6;
+}
+
+.logoutButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 9px 14px;
+  border: 1px solid rgba(220, 38, 38, 0.5);
+  border-radius: 6px;
+  background: rgba(127, 29, 29, 0.25);
+  color: #fecaca;
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.logoutButton:hover:not(:disabled) {
+  background: rgba(185, 28, 28, 0.4);
+}
+
+.logoutButton:disabled {
+  cursor: wait;
+  opacity: 0.6;
+}
+
+.roomCard {
+  width: min(100% - 32px, 620px);
+  margin: auto;
+  padding: 28px;
+  border: 1px solid rgba(201, 162, 39, 0.25);
+  border-radius: 12px;
+  background: rgba(8, 14, 22, 0.88);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+}
+
+.cardHeader {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 22px;
+}
+
+.roomIcon {
+  display: grid;
+  width: 48px;
+  height: 48px;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(201, 162, 39, 0.14);
+  color: #c9a227;
+}
+
+.cardHeader h1 {
+  margin: 0 0 4px;
+  color: #f3f4f6;
+  font-size: 1.15rem;
+  letter-spacing: 2px;
+}
+
+.cardHeader p {
+  margin: 0;
+  color: #9ca3af;
+  font-size: 0.8rem;
+}
+
+.connectionStatus {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 22px;
+  color: #cbd5e1;
+  font-size: 0.8rem;
+}
+
+.statusDot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #eab308;
+  box-shadow: 0 0 10px rgba(234, 179, 8, 0.6);
+}
+
+.statusConnected {
+  background: #22c55e;
+  box-shadow: 0 0 10px rgba(34, 197, 94, 0.6);
+}
+
+.error {
+  margin: 0 0 16px;
+  padding: 10px 12px;
+  border: 1px solid rgba(220, 38, 38, 0.4);
+  border-radius: 6px;
+  background: rgba(220, 38, 38, 0.12);
+  color: #fca5a5;
+  font-size: 0.8rem;
+}
+
+.playerHeading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.playerHeading h2 {
+  margin: 0;
+  color: #9ca3af;
+  font-size: 0.72rem;
+  letter-spacing: 1.5px;
+}
+
+.playerHeading > span {
+  display: grid;
+  min-width: 26px;
+  height: 26px;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(201, 162, 39, 0.18);
+  color: #e8c85a;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.playerList {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.player {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.03);
+  color: #e5e7eb;
+  font-size: 0.85rem;
+  overflow-wrap: anywhere;
+}
+
+.playerAvatar {
+  display: grid;
+  width: 30px;
+  height: 30px;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(201, 162, 39, 0.18);
+  color: #e8c85a;
+  font-weight: 700;
+}
+
+.playerOnline {
+  margin-left: auto;
+  color: #4ade80;
+  font-size: 0.62rem;
+  letter-spacing: 1px;
+}
+
+.emptyRoom {
+  margin: 18px 0 4px;
+  color: #6b7280;
+  font-size: 0.82rem;
+  text-align: center;
+}
+
+@media (max-width: 540px) {
+  .topBar {
+    align-items: flex-start;
+    flex-direction: column;
+    padding: 14px 16px;
+  }
+
+  .brand {
+    font-size: 0.8rem;
+  }
+
+  .logoutButton {
+    width: 100%;
+  }
+
+  .roomCard {
+    padding: 22px 18px;
+  }
+}
