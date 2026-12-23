@@ -1,229 +1,278 @@
 .ContainerInicio {
-  min-height: 100vh;
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  user-select: none;
+  font-family: "Cinzel", "Georgia", serif;
+  background-color: #000;
+}
+
+.canvasContainer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  cursor: grab;
+}
+
+.canvasContainer:active {
+  cursor: grabbing;
+}
+
+/* Barras de status + Bússola */
+.topHud {
+  position: absolute;
+  top: 12px;
+  left: 0;
+  width: 100%;
   display: flex;
   flex-direction: column;
   align-items: center;
-  color: #e5e7eb;
-  background:
-    radial-gradient(circle at 50% 35%, rgba(60, 120, 180, 0.25), transparent 58%),
-    linear-gradient(180deg, #0b1622 0%, #0a1018 55%, #05070d 100%);
-  font-family: "Cinzel", "Segoe UI", serif;
+  z-index: 10;
+  pointer-events: none;
 }
 
-.topBar {
+.statusBars {
+  position: absolute;
+  left: 16px;
+  top: 0;
   display: flex;
-  width: 100%;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.bar {
+  width: 54px;
+  height: 8px;
+  background: rgba(20, 20, 20, 0.85);
+  border: 1px solid #8c8270;
+  overflow: hidden;
+}
+
+.healthFill {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #b81d1d, #e63946);
+  transition: width 0.2s;
+}
+
+.staminaFill {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #1d6fb8, #469ee6);
+  transition: width 0.2s;
+}
+
+.magickaFill {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #5c2eb8, #9b6bff);
+  transition: width 0.2s;
+}
+
+.compass {
+  display: flex;
   align-items: center;
+  gap: 4px;
+  width: min(460px, 62vw);
+}
+
+.compassDiamond {
+  width: 16px;
+  height: 16px;
+  border: 2px solid #d4cfc4;
+  transform: rotate(45deg);
+  background: rgba(0, 0, 0, 0.65);
+  box-shadow: 0 0 6px rgba(0, 0, 0, 0.9);
+}
+
+.compassTrack {
+  position: relative;
+  flex: 1;
+  height: 24px;
+  background: rgba(10, 10, 10, 0.65);
+  border-top: 2px solid #c9c3b6;
+  border-bottom: 2px solid #c9c3b6;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+}
+
+.compassTape {
+  display: flex;
+  gap: 38px;
+  padding-left: 50%;
+  color: #f0ece1;
+  font-size: 12px;
+  letter-spacing: 1px;
+  text-shadow: 0 1px 3px #000;
+  transition: transform 0.1s linear;
+}
+
+.compassTape .north {
+  color: #ffd27a;
+  font-weight: 800;
+}
+
+.compassCenterMark {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  color: #e6dcc8;
+  font-size: 10px;
+  text-shadow: 0 1px 2px #000;
+}
+
+/* Header */
+.topBar {
+  position: absolute;
+  top: 48px;
+  left: 20px;
+  right: 20px;
+  display: flex;
   justify-content: space-between;
-  gap: 20px;
-  padding: 14px 28px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-  background: rgba(5, 10, 18, 0.75);
+  align-items: center;
+  z-index: 10;
 }
 
 .brand {
   display: flex;
   align-items: center;
-  gap: 12px;
-  color: #c9a227;
-  font-weight: 700;
-  letter-spacing: 2px;
-}
-
-.brand span {
-  color: #f3f4f6;
-}
-
-.logoutButton {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
   gap: 8px;
-  padding: 9px 14px;
-  border: 1px solid rgba(220, 38, 38, 0.5);
-  border-radius: 6px;
-  background: rgba(127, 29, 29, 0.25);
-  color: #fecaca;
-  cursor: pointer;
-  font: inherit;
-  font-size: 0.75rem;
+  color: #f3e9d2;
   font-weight: 700;
-  letter-spacing: 1px;
+  letter-spacing: 1.5px;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.9);
 }
 
-.logoutButton:hover:not(:disabled) {
-  background: rgba(185, 28, 28, 0.4);
-}
-
-.logoutButton:disabled {
-  cursor: wait;
-  opacity: 0.6;
-}
-
-.roomCard {
-  width: min(100% - 32px, 620px);
-  margin: auto;
-  padding: 28px;
-  border: 1px solid rgba(201, 162, 39, 0.25);
-  border-radius: 12px;
-  background: rgba(8, 14, 22, 0.88);
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
-}
-
-.cardHeader {
+.exitButton {
   display: flex;
   align-items: center;
-  gap: 14px;
-  margin-bottom: 22px;
+  gap: 6px;
+  padding: 6px 12px;
+  background: rgba(15, 15, 15, 0.7);
+  border: 1px solid #a89f8d;
+  color: #f3e9d2;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 12px;
+  transition: 0.2s;
 }
 
-.roomIcon {
-  display: grid;
+.exitButton:hover {
+  background: rgba(60, 45, 30, 0.9);
+  border-color: #fff;
+}
+
+/* Prompt central */
+.centerPrompt {
+  position: absolute;
+  bottom: 18%;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  pointer-events: none;
+  text-align: center;
+  transition: opacity 0.35s ease;
+}
+
+.centerPrompt p {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: clamp(1.4rem, 3vw, 2.3rem);
+  font-weight: 700;
+  color: #ffffff;
+  -webkit-text-stroke: 2px #000000;
+  text-shadow: 0 3px 6px rgba(0, 0, 0, 0.85);
+  white-space: nowrap;
+}
+
+.centerPrompt small {
+  display: block;
+  margin-top: 6px;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 0.8rem;
+  color: #f1e8d2;
+  text-shadow: 0 2px 4px #000;
+  opacity: 0.85;
+}
+
+.hiddenPrompt {
+  opacity: 0;
+}
+
+/* Hotbar */
+.bottomHud {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 24px;
+  z-index: 10;
+}
+
+.hotbarGroup {
+  display: flex;
+  gap: 6px;
+}
+
+.slot {
+  position: relative;
   width: 48px;
   height: 48px;
-  flex: 0 0 auto;
-  place-items: center;
-  border-radius: 50%;
-  background: rgba(201, 162, 39, 0.14);
-  color: #c9a227;
-}
-
-.cardHeader h1 {
-  margin: 0 0 4px;
-  color: #f3f4f6;
-  font-size: 1.15rem;
-  letter-spacing: 2px;
-}
-
-.cardHeader p {
-  margin: 0;
-  color: #9ca3af;
-  font-size: 0.8rem;
-}
-
-.connectionStatus {
   display: flex;
   align-items: center;
-  gap: 9px;
-  margin-bottom: 22px;
-  color: #cbd5e1;
-  font-size: 0.8rem;
+  justify-content: center;
+  background: rgba(20, 18, 16, 0.75);
+  border: 2px solid #9e9585;
+  color: #f0e6d2;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
+  transition:
+    transform 0.15s,
+    border-color 0.15s;
 }
 
-.statusDot {
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background: #eab308;
-  box-shadow: 0 0 10px rgba(234, 179, 8, 0.6);
+.fireSlot {
+  background: radial-gradient(
+    circle,
+    rgba(255, 140, 0, 0.55),
+    rgba(40, 15, 5, 0.85)
+  );
+  border-color: #d98a3c;
+  color: #ffcf70;
 }
 
-.statusConnected {
-  background: #22c55e;
-  box-shadow: 0 0 10px rgba(34, 197, 94, 0.6);
+.activeSlot {
+  background: radial-gradient(
+    circle,
+    rgba(255, 200, 60, 0.65),
+    rgba(120, 45, 10, 0.9)
+  );
+  border-color: #f5d78e;
+  color: #fff3c4;
 }
 
-.error {
-  margin: 0 0 16px;
-  padding: 10px 12px;
-  border: 1px solid rgba(220, 38, 38, 0.4);
-  border-radius: 6px;
-  background: rgba(220, 38, 38, 0.12);
-  color: #fca5a5;
-  font-size: 0.8rem;
+.selectedSlot {
+  transform: scale(1.08);
+  border-color: #fff;
+  box-shadow: 0 0 12px rgba(255, 210, 120, 0.8);
 }
 
-.playerHeading {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding-bottom: 10px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+.slotPlus {
+  color: #c7bfb0;
+  font-size: 20px;
+  background: rgba(20, 20, 20, 0.55);
 }
 
-.playerHeading h2 {
-  margin: 0;
-  color: #9ca3af;
-  font-size: 0.72rem;
-  letter-spacing: 1.5px;
-}
-
-.playerHeading > span {
-  display: grid;
-  min-width: 26px;
-  height: 26px;
-  place-items: center;
-  border-radius: 50%;
-  background: rgba(201, 162, 39, 0.18);
-  color: #e8c85a;
-  font-size: 0.75rem;
-  font-weight: 700;
-}
-
-.playerList {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  margin: 14px 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-.player {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 10px;
-  border: 1px solid rgba(255, 255, 255, 0.07);
-  border-radius: 6px;
-  background: rgba(255, 255, 255, 0.03);
-  color: #e5e7eb;
-  font-size: 0.85rem;
-  overflow-wrap: anywhere;
-}
-
-.playerAvatar {
-  display: grid;
-  width: 30px;
-  height: 30px;
-  flex: 0 0 auto;
-  place-items: center;
-  border-radius: 50%;
-  background: rgba(201, 162, 39, 0.18);
-  color: #e8c85a;
-  font-weight: 700;
-}
-
-.playerOnline {
-  margin-left: auto;
-  color: #4ade80;
-  font-size: 0.62rem;
-  letter-spacing: 1px;
-}
-
-.emptyRoom {
-  margin: 18px 0 4px;
-  color: #6b7280;
-  font-size: 0.82rem;
-  text-align: center;
-}
-
-@media (max-width: 540px) {
-  .topBar {
-    align-items: flex-start;
-    flex-direction: column;
-    padding: 14px 16px;
-  }
-
-  .brand {
-    font-size: 0.8rem;
-  }
-
-  .logoutButton {
-    width: 100%;
-  }
-
-  .roomCard {
-    padding: 22px 18px;
-  }
+.keyHint {
+  position: absolute;
+  bottom: 2px;
+  right: 4px;
+  font-size: 9px;
+  font-family: Arial, sans-serif;
+  color: #e9dfc8;
+  text-shadow: 0 1px 2px #000;
 }

@@ -23,7 +23,6 @@ function Login() {
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
-  const [remember, setRemember] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
@@ -44,8 +43,8 @@ function Login() {
     setLoading(true);
 
     try {
-      await loginUser(username.trim(), password, remember);
-      navigate("/personagem", { replace: true });
+      await loginUser(username.trim(), password);
+      navigate("/inicio", { replace: true });
     } catch (err) {
       setError(
         err instanceof Error
@@ -165,17 +164,6 @@ function Login() {
             </div>
 
             <div className={style.optionsRow}>
-              <label className={style.checkbox}>
-                <input
-                  type="checkbox"
-                  checked={remember}
-                  onChange={(e) => {
-                    playButton();
-                    setRemember(e.target.checked);
-                  }}
-                />
-                <span>Lembrar de mim</span>
-              </label>
               <a href="#" className={style.link}>
                 Esqueci minha senha
               </a>

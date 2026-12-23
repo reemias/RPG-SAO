@@ -6,103 +6,29 @@ const API_URL = (
 
 export type RegistrationPayload = Omit<RegistrationForm, "confirmarSenha">;
 
-export interface AuthenticatedUser {
+export interface LoginUser {
   nick: string;
-}
-
-export interface CharacterProfile {
-  race: string | null;
-  characterClass: string | null;
-}
-
-export class ApiError extends Error {
-  public readonly status: number;
-
-  constructor(message: string, status: number) {
-    super(message);
-    this.name = "ApiError";
-    this.status = status;
-  }
 }
 
 export async function loginUser(
   usuario: string,
   senha: string,
-  lembrar: boolean,
-): Promise<AuthenticatedUser> {
-  const response = await postJson("/api/login", { usuario, senha, lembrar });
+): Promise<LoginUser> {
+  const response = await postJson("/api/login", { usuario, senha });
   if (
     !isRecord(response) ||
     response.ok !== true ||
     !isRecord(response.user) ||
     typeof response.user.nick !== "string"
   ) {
-    throw new Error("O servidor não confirmou o início da sessão.");
+    throw new Error("O servidor não confirmou o login.");
   }
 
   return { nick: response.user.nick };
 }
 
-export async function logoutUser(): Promise<void> {
-  const response = await postJson("/api/logout", {});
-  if (!isRecord(response) || response.ok !== true) {
-    throw new Error("O servidor não confirmou o encerramento da sessão.");
-  }
-}
-
-export function getRoomWebSocketUrl(): string {
-  const url = new URL(API_URL);
-  url.protocol = url.protocol === "https:" ? "wss:" : "ws:";
-  url.pathname = "/ws";
-  url.search = "";
-  return url.toString();
-}
-
-export async function getCharacterProfile(): Promise<CharacterProfile> {
-  return readCharacterProfile(await requestJson("/api/character"));
-}
-
-export async function rollCharacterRace(): Promise<CharacterProfile> {
-  const character = readCharacterProfile(
-    await postJson("/api/character/race", {}),
-  );
-  if (!character.race?.trim()) {
-    throw new Error("O servidor não confirmou a raça do personagem.");
-  }
-  return character;
-}
-
-export async function rollCharacterClass(): Promise<CharacterProfile> {
-  const character = readCharacterProfile(
-    await postJson("/api/character/class", {}),
-  );
-  if (!character.race?.trim() || !character.characterClass?.trim()) {
-    throw new Error("O servidor não confirmou a classe do personagem.");
-  }
-  return character;
-}
-
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null;
-}
-
-function readCharacterProfile(response: unknown): CharacterProfile {
-  if (
-    !isRecord(response) ||
-    response.ok !== true ||
-    !isRecord(response.character) ||
-    (response.character.race !== null &&
-      typeof response.character.race !== "string") ||
-    (response.character.characterClass !== null &&
-      typeof response.character.characterClass !== "string")
-  ) {
-    throw new Error("O servidor retornou um perfil de personagem inválido.");
-  }
-
-  return {
-    race: response.character.race,
-    characterClass: response.character.characterClass,
-  };
 }
 
 async function requestJson(path: string, init?: RequestInit): Promise<unknown> {
@@ -110,7 +36,7 @@ async function requestJson(path: string, init?: RequestInit): Promise<unknown> {
   try {
     response = await fetch(`${API_URL}${path}`, {
       ...init,
-      credentials: "include",
+      credentials: "omit",
     });
   } catch {
     throw new Error(
@@ -130,7 +56,7 @@ async function requestJson(path: string, init?: RequestInit): Promise<unknown> {
       isRecord(data) && typeof data.error === "string"
         ? data.error
         : "Não foi possível concluir a solicitação.";
-    throw new ApiError(message, response.status);
+    throw new Error(message);
   }
 
   return data;
